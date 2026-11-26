@@ -3,16 +3,108 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Web Sederhana</title>
+  <meta name="description" content="Halaman utama Vicky Project - kumpulan repository dan kontribusi coding yang terbuka untuk semua orang.">
+  <meta name="theme-color" content="#f8fafc">
+  <meta property="og:title" content="Vicky Project">
+  <meta property="og:description" content="Kumpulan repository dan kontribusi coding oleh Vicky Project.">
+  <meta property="og:type" content="website">
+  <title>Vicky Project | Portofolio Repo</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="container">
-    <h1>Halo, Dunia!</h1>
-    <p>Ini adalah proyek web sederhana dengan HTML, CSS, dan JavaScript.</p>
-    <button id="btn">Klik saya</button>
-    <p id="pesan" class="pesan" aria-live="polite"></p>
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Navigasi utama">
+      <a class="brand" href="#" aria-label="Vicky Project, halaman utama">
+        <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span>Vicky Project</span>
+      </a>
+      <div class="nav-actions">
+        <a class="nav-link" href="#repos">Repo</a>
+        <a class="nav-link" href="#tentang">Tentang</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Aktifkan mode gelap" aria-pressed="false">
+          <span class="icon-sun" aria-hidden="true">☀</span>
+          <span class="icon-moon" aria-hidden="true">☾</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="konten">
+    <section class="hero container" aria-labelledby="hero-title">
+      <p class="eyebrow">Portofolio Koding</p>
+      <h1 id="hero-title">Halo, saya Vicky.</h1>
+      <p class="hero-text">
+        Ini adalah halaman sederhana yang merangkum repository publik saya sebagai catatan kontribusi dan eksplorasi di dunia koding.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#repos">Lihat Repository</a>
+        <a class="btn btn-secondary" href="https://github.com/vicky-project" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+      </div>
+      <dl class="stats" aria-label="Ringkasan">
+        <div class="stat">
+          <dt>Repo Publik</dt>
+          <dd id="stat-repos">29</dd>
+        </div>
+        <div class="stat">
+          <dt>Lokasi</dt>
+          <dd>Indonesia</dd>
+        </div>
+        <div class="stat">
+          <dt>Fokus</dt>
+          <dd>Web &amp; Utility</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="repos" class="section container" aria-labelledby="repos-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Koleksi</p>
+          <h2 id="repos-title">Repository Publik</h2>
+          <p class="section-desc">Jelajahi proyek yang pernah saya buat atau kembangkan.</p>
+        </div>
+      </div>
+
+      <div class="controls" role="search" aria-label="Filter repository">
+        <div class="field">
+          <label for="search">Cari repo</label>
+          <input id="search" type="search" placeholder="Nama atau deskripsi..." autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="language">Bahasa</label>
+          <select id="language">
+            <option value="all">Semua bahasa</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="result-count" class="result-count" aria-live="polite"></p>
+      <div id="repo-grid" class="repo-grid" aria-label="Daftar repository"></div>
+    </section>
+
+    <section id="tentang" class="section container" aria-labelledby="tentang-title">
+      <div class="about-card">
+        <p class="eyebrow">Tentang</p>
+        <h2 id="tentang-title">Sederhana, terbuka, dan mudah diakses</h2>
+        <p>
+          Halaman ini dibuat sebagai landing page ringan untuk menampilkan proyek publik saya. Tidak ada login, tidak ada database, dan tidak ada penyimpanan data pengunjung.
+        </p>
+        <div class="about-links">
+          <a class="nav-link" href="https://vickyserver.my.id" target="_blank" rel="noopener noreferrer">vickyserver.my.id</a>
+          <a class="nav-link" href="https://github.com/vicky-project" target="_blank" rel="noopener noreferrer">github.com/vicky-project</a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Vicky Project. Dibuat dengan HTML, CSS, dan JavaScript.</p>
+      <a class="nav-link" href="#konten">Kembali ke atas</a>
+    </div>
+  </footer>
 
   <script src="script.js"></script>
 </body>
