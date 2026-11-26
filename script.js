@@ -7,6 +7,8 @@ const count = document.getElementById("result-count");
 const year = document.getElementById("year");
 const themeToggle = document.getElementById("theme-toggle");
 const themeMeta = document.querySelector('meta[name="theme-color"]');
+const repoToggle = document.getElementById("repo-toggle");
+const repoPanel = document.getElementById("repo-panel");
 
 function getPreferredTheme() {
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
@@ -17,7 +19,7 @@ function applyTheme(theme) {
   const dark = theme === "dark";
   themeToggle.setAttribute("aria-pressed", String(dark));
   themeToggle.setAttribute("aria-label", dark ? "Aktifkan mode terang" : "Aktifkan mode gelap");
-  if (themeMeta) themeMeta.setAttribute("content", dark ? "#0b1220" : "#f8fafc");
+  if (themeMeta) themeMeta.setAttribute("content", dark ? "#0a0a0b" : "#fafafa");
 }
 
 function formatDate(dateStr) {
@@ -38,12 +40,12 @@ function populateLanguages() {
 
 function renderRepos(items) {
   grid.innerHTML = "";
-  count.textContent = `Menampilkan ${items.length} dari ${REPOS.length} repository.`;
+  count.textContent = `${items.length} proyek`;
 
   if (!items.length) {
     const empty = document.createElement("p");
     empty.className = "empty";
-    empty.textContent = "Tidak ada repository yang cocok dengan pencarian.";
+    empty.textContent = "Proyek tidak ditemukan.";
     grid.appendChild(empty);
     return;
   }
@@ -62,22 +64,16 @@ function renderRepos(items) {
 
     const desc = document.createElement("p");
     desc.className = "repo-desc";
-    desc.textContent = repo.description || "Repository publik tanpa deskripsi.";
+    desc.textContent = repo.description || "Tanpa deskripsi.";
 
     const meta = document.createElement("div");
     meta.className = "repo-meta";
-
     const lang = document.createElement("span");
-    lang.className = "lang";
-    const dot = document.createElement("span");
-    dot.className = "lang-dot";
-    dot.setAttribute("aria-hidden", "true");
-    lang.append(dot, document.createTextNode(repo.language || "Other"));
-
+    lang.textContent = repo.language || "Other";
     const updated = document.createElement("span");
-    updated.textContent = "Diperbarui " + formatDate(repo.updated);
-
+    updated.textContent = formatDate(repo.updated);
     meta.append(lang, updated);
+
     card.append(title, desc, meta);
     grid.appendChild(card);
   }
@@ -104,10 +100,21 @@ themeToggle.addEventListener("click", () => {
   applyTheme(current === "dark" ? "light" : "dark");
 });
 
+repoToggle.addEventListener("click", () => {
+  const expanded = repoToggle.getAttribute("aria-expanded") === "true";
+  repoToggle.setAttribute("aria-expanded", String(!expanded));
+  repoToggle.textContent = expanded ? "Lihat Proyek" : "Sembunyikan Proyek";
+  repoPanel.hidden = expanded;
+  if (!expanded) {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    repoPanel.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    search.focus({ preventScroll: true });
+  }
+});
+
 search.addEventListener("input", filterRepos);
 language.addEventListener("change", filterRepos);
 year.textContent = String(new Date().getFullYear());
-document.getElementById("stat-repos").textContent = String(REPOS.length);
 
 populateLanguages();
 filterRepos();
